@@ -1,0 +1,141 @@
+import { useState } from "react";
+import API from "../api/api";
+import { useNavigate } from "react-router-dom";
+import LoadingSpinner from "../components/LoadingSpinner";
+
+export default function CreateArticle() {
+    const [form, setForm] = useState({
+        title: "",
+        summary: "",
+        category: "",
+        content: "",
+    });
+    const [error, setError] = useState("");
+    const [loading, setLoading] = useState(false);
+    const [aiLoading, setAiLoading] = useState(false);
+    const navigate = useNavigate();
+
+    const handleChange = (e) => {
+        setForm({ ...form, [e.target.name]: e.target.value });
+    };
+
+    const handleImprove = async () => {
+        if (!form.content) {
+            setError("Please add content first.");
+            return;
+        }
+        setAiLoading(true);
+        setError("");
+        try {
+            const { data } = await API.post("/ai/improve", { content: form.content });
+            setForm({ ...form, content: data.improvedContent });
+        } catch (err) {
+            setError("Failed to improve content.");
+        } finally {
+            setAiLoading(false);
+        }
+    };
+
+    const handleSummarize = async () => {
+        if (!form.content) {
+            setError("Please add content first.");
+            return;
+        }
+        setAiLoading(true);
+        setError("");
+        try {
+            const { data } = await API.post("/ai/summary", { content: form.content });
+            setForm({ ...form, summary: data.summary });
+        } catch (err) {
+            setError("Failed to generate summary.");
+        } finally {
+            setAiLoading(false);
+        }
+    };
+
+    const handleSubmit = async () => {
+        if (!form.title || !form.content) {
+            setError("Title and Content are required.");
+            return;
+        }
+        setLoading(true);
+        setError("");
+        try {
+            await API.post("/articles", form);
+            navigate("/dashboard");
+        } catch (err) {
+            const msg = err.response?.data?.errors
+                ? err.response.data.errors.map(e => e.msg).join(", ")
+                : (err.response?.data?.message || "Failed to create article.");
+            setError(msg);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    return (
+        <div className="form-page">
+            <div className="form-container">
+                <h2>Create New Article</h2>
+                {error && <div className="error-message">{error}</div>}
+                <div style={{ display: "flex", flexDirection: "column", gap: 15 }}>
+                    <input
+                        name="title"
+                        className="form-input"
+                        placeholder="Title *"
+                        value={form.title}
+                        onChange={handleChange}
+                    />
+                    <div style={{ position: "relative" }}>
+                        <input
+                            name="summary"
+                            className="form-input"
+                            placeholder="Summary (click 'AI Summarize' to generate)"
+                            value={form.summary}
+                            onChange={handleChange}
+                        />
+                        <button
+                            type="button"
+                            className="ai-btn small"
+                            onClick={handleSummarize}
+                            disabled={aiLoading}
+                        >
+                            AI Summarize
+                        </button>
+                    </div>
+                    <input
+                        name="category"
+                        className="form-input"
+                        placeholder="Category"
+                        value={form.category}
+                        onChange={handleChange}
+                    />
+                    <div style={{ position: "relative" }}>
+                        <textarea
+                            name="content"
+                            className="form-input"
+                            placeholder="Content *"
+                            value={form.content}
+                            onChange={handleChange}
+                            rows={10}
+                        />
+                        <button
+                            type="button"
+                            className="ai-btn small"
+                            onClick={handleImprove}
+                            disabled={aiLoading}
+                        >
+                            AI Improve Content
+                        </button>
+                    </div>
+
+                    {aiLoading && <LoadingSpinner />}
+
+                    <button className="primary-btn" onClick={handleSubmit} disabled={loading || aiLoading}>
+                        {loading ? "Publishing..." : "Publish Article"}
+                    </button>
+                </div>
+            </div>
+        </div>
+    );
+}

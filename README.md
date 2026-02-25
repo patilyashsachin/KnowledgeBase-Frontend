@@ -1,70 +1,57 @@
-# Getting Started with Create React App
+# Knowledge Sharing Platform - Frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+This repository contains the React-based frontend for the AI-powered Knowledge Sharing Platform.
 
-## Available Scripts
+## 1. Approach
 
-In the project directory, you can run:
+### Architecture Overview
+The frontend is built with **React** as a modern SPA:
+- **Context API**: Manages global Authentication state.
+- **React Router**: Seamless navigation between workspace and discovery pages.
+- **Axios**: Centralized API abstraction for backend communication.
 
-### `npm start`
+### Folder Structure
+```text
+frontend/
+├── src/
+│   ├── api/        # Backend communication
+│   ├── components/ # Reusable UI (Navbar, Spinner)
+│   ├── context/    # Global state (Auth)
+│   ├── pages/      # View logic (Dashboard, Edit, Create)
+│   └── index.css   # Modern CSS & Design Tokens
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### Key Design Decisions
+- **Interactive AI**: Embedded AI "Summarize" and "Improve" actions directly within the content creation/editing flow.
+- **Author Control**: Implemented UI-level guards so users can only edit or delete their own content.
+- **Optimistic UI**: Use of loading states and clear feedback to handle asynchronous AI and API operations.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## 2. AI Usage (Mandatory)
 
-### `npm test`
+### Tools Used
+- **Antigravity (AI Assistant)**: Used for UI/UX ideas, component design, and state management flow.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### Where AI Helped:
+- **Code Generation**: Adaptive logic for the `EditArticle` page based on existing creation logic.
+- **UI Ideas**: Designing a clean, premium "workspace" feel with modern typography.
+- **API Integration**: Mapping complex backend data models to lightweight React state.
 
-### `npm run build`
+### Manual Review & Corrections:
+- **State Handling**: Fixed dependency arrays in hooks to prevent infinite loops.
+- **Form Validation**: Manually implemented client-side validation for required fields.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## 3. Setup Instructions
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Prerequisites
+- Node.js (v16+)
+- Backend API running
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Environment Variables
+Create a `.env` file:
+```text
+REACT_APP_API_URL=http://localhost:5000/api
+```
 
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+### Setup
+1. `npm install`
+2. `npm start`
